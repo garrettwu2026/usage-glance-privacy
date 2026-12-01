@@ -105,7 +105,7 @@
     <div class="bar">
       <div class="brand">
         <strong>用量監控 / Usage Glance</strong>
-        <span>v1.0.3</span>
+        <span>v1.0.4</span>
       </div>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" id="btn-zh" aria-pressed="true" lang="zh-Hant">繁體中文</button>
@@ -117,7 +117,7 @@
     <article>
       <section class="lang lang-zh" lang="zh-Hant-TW">
         <h1>隱私權政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 1 日（台北時間） · 適用版本 1.0.3</p>
+        <p class="meta">生效日期：2026 年 12 月 1 日（台北時間） · 適用版本 1.0.4</p>
         <h2>摘要</h2>
         <p>用量監控（Usage Glance）是一個 Chrome 擴充功能，用來在本機顯示 ChatGPT Codex 與 Grok Bot 的剩餘用量與重置時間。它只使用你已經在 Chrome 登入的工作階段讀取用量，設定與用量快取只存在你的裝置上。擴充功能不會把這些資料傳送到開發者的伺服器，也沒有分析追蹤或遠端程式碼。本隱私權政策網站是靜態頁面，不會從擴充功能接收任何資料。</p>
         <h2>讀取哪些資料、從哪裡讀</h2>
@@ -125,7 +125,7 @@
         <ul>
           <li><strong>ChatGPT Codex：</strong>透過你在 chatgpt.com 的現有登入工作階段，讀取五小時與每週用量及重置時間。實際請求會使用 ChatGPT 網站同源的用量介面（<code>wham/usage</code>）。若需要工作階段存取權杖，只會暫存在記憶體中發出該次請求，不會寫入擴充功能的儲存空間。</li>
           <li><strong>Grok Bot：</strong>讀取每週方案用量百分比、方案名稱、重置時間，以及本月額外用量金額。主要方式是讀取你已登入的 <code>https://grok.com/dashboard</code>。若瀏覽器裡已有儀表板分頁，擴充功能會直接從該分頁讀取。若沒有，且你未在設定中關閉背景同步，擴充功能會每隔 3 分鐘（可在設定中改為 3 至 30 分鐘）在背景短暫開啟一個非前景的儀表板分頁，讀取後只關閉它自己開啟的分頁。若偵測到登入或驗證頁，會改為至少 15 分鐘後再試，並在畫面顯示該狀態。</li>
-          <li>必要時，可能向 cursor.com 發出最後備援的用量請求。網站權限僅限 chatgpt.com、grok.com 與 cursor.com，只用來讀取用量與重置資訊。</li>
+          <li>網站權限僅限 chatgpt.com 與 grok.com，只用來讀取用量與重置資訊。</li>
         </ul>
         <p>Cookie 由 Chrome 隨已登入請求管理。擴充功能不會儲存 Cookie、存取權杖、帳戶識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。你不必提供 API 金鑰。</p>
         <h2>本機儲存了什麼</h2>
@@ -140,7 +140,7 @@
       </section>
       <section class="lang lang-en" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective 1 December 2026 (Taipei time) · Applies to version 1.0.3</p>
+        <p class="meta">Effective 1 December 2026 (Taipei time) · Applies to version 1.0.4</p>
         <h2>Summary</h2>
         <p>Usage Glance (用量監控) is a Chrome extension that shows remaining ChatGPT Codex and Grok Bot usage and reset times on your device. It reads usage through the Chrome session you are already signed in with. Settings and the usage cache stay on your device. The extension does not send this data to the developer, and it has no analytics or remote code. This privacy policy site is a static page and does not receive data from the extension.</p>
         <h2>What is read, and from where</h2>
@@ -148,7 +148,7 @@
         <ul>
           <li><strong>ChatGPT Codex:</strong> Using your existing chatgpt.com Chrome session, it reads five-hour and weekly usage and reset times. The request uses ChatGPT’s same-origin usage API (<code>wham/usage</code>). If a session access token is needed, it is held in memory for that request only and is not written to extension storage.</li>
           <li><strong>Grok Bot:</strong> It reads weekly plan usage percent, plan name, reset time, and additional usage for the month. The primary method is your signed-in <code>https://grok.com/dashboard</code>. If a dashboard tab is already open, the extension reads from that tab. If not, and background sync is left on in settings, the extension briefly opens one inactive dashboard tab every 3 minutes by default (configurable from 3 to 30 minutes), then closes only the tab it opened. If a sign-in or verification page is detected, retries slow to at least 15 minutes and the UI shows that state.</li>
-          <li>If needed, a last-resort usage request may be made to cursor.com. Host access is limited to chatgpt.com, grok.com, and cursor.com, and is used only to read usage and reset information.</li>
+          <li>Host access is limited to chatgpt.com and grok.com, and is used only to read usage and reset information.</li>
         </ul>
         <p>Chrome manages cookies included with signed-in requests. The extension does not store cookies, access tokens, account identifiers, account hashes, names, email addresses, URL query parameters, or API keys. You do not enter an API key.</p>
         <h2>What is stored locally</h2>
