@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="用量監控（Usage Glance）隱私權政策。此擴充功能只在本機讀取與儲存用量資料，不會蒐集或傳送資料給開發者。Privacy policy for the Usage Glance Chrome extension. All usage data stays on your device.">
+  <title>隱私權政策 · Privacy Policy — 用量監控 / Usage Glance</title>
+  <style>
+    :root {
+      --canvas: #F4F5F7;
+      --surface: #FFFFFF;
+      --ink: #1C1C1E;
+      --secondary: #5C616A;
+      --muted: #8B9099;
+      --border: #E6E8EC;
+      --accent: #0F766E;
+      --accent-soft: #D1FAF4;
+      --shadow: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, "Noto Sans CJK TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .bar, main, footer .inner {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand strong { font-size: 15px; letter-spacing: .01em; }
+    .brand span { color: var(--muted); font-size: 12px; }
+    .langs { display: flex; gap: 4px; }
+    .langs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      font: 13px/1 system-ui, "Noto Sans CJK TC", "Noto Sans TC", sans-serif;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .langs button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    main { padding: 32px 0 64px; }
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 32px 28px 40px;
+    }
+    .meta {
+      color: var(--secondary);
+      font-size: 13px;
+      margin: 0 0 24px;
+    }
+    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: 0; padding-top: 0; }
+    p, li { color: var(--ink); }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-left: 1.2em; }
+    li + li { margin-top: 6px; }
+    a { color: var(--accent); }
+    .lang { display: none; }
+    html[data-lang="zh"] .lang-zh,
+    html[data-lang="en"] .lang-en { display: block; }
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 0 40px;
+    }
+    footer .inner { padding-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <strong>用量監控 / Usage Glance</strong>
+        <span>v1.0.3</span>
+      </div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="btn-zh" aria-pressed="true" lang="zh-Hant">繁體中文</button>
+        <button type="button" id="btn-en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <article>
+      <section class="lang lang-zh" lang="zh-Hant-TW">
+        <h1>隱私權政策</h1>
+        <p class="meta">生效日期：2026 年 12 月 1 日（台北時間） · 適用版本 1.0.3</p>
+        <h2>摘要</h2>
+        <p>用量監控（Usage Glance）是一個 Chrome 擴充功能，用來在本機顯示 ChatGPT Codex 與 Grok Bot 的剩餘用量與重置時間。它只使用你已經在 Chrome 登入的工作階段讀取用量，設定與用量快取只存在你的裝置上。擴充功能不會把這些資料傳送到開發者的伺服器，也沒有分析追蹤或遠端程式碼。本隱私權政策網站是靜態頁面，不會從擴充功能接收任何資料。</p>
+        <h2>讀取哪些資料、從哪裡讀</h2>
+        <p>擴充功能只為了顯示剩餘用量、重置倒數，以及（若你開啟）低用量提醒，而讀取下列資訊：</p>
+        <ul>
+          <li><strong>ChatGPT Codex：</strong>透過你在 chatgpt.com 的現有登入工作階段，讀取五小時與每週用量及重置時間。實際請求會使用 ChatGPT 網站同源的用量介面（<code>wham/usage</code>）。若需要工作階段存取權杖，只會暫存在記憶體中發出該次請求，不會寫入擴充功能的儲存空間。</li>
+          <li><strong>Grok Bot：</strong>讀取每週方案用量百分比、方案名稱、重置時間，以及本月額外用量金額。主要方式是讀取你已登入的 <code>https://grok.com/dashboard</code>。若瀏覽器裡已有儀表板分頁，擴充功能會直接從該分頁讀取。若沒有，且你未在設定中關閉背景同步，擴充功能會每隔 3 分鐘（可在設定中改為 3 至 30 分鐘）在背景短暫開啟一個非前景的儀表板分頁，讀取後只關閉它自己開啟的分頁。若偵測到登入或驗證頁，會改為至少 15 分鐘後再試，並在畫面顯示該狀態。</li>
+          <li>必要時，可能向 cursor.com 發出最後備援的用量請求。網站權限僅限 chatgpt.com、grok.com 與 cursor.com，只用來讀取用量與重置資訊。</li>
+        </ul>
+        <p>Cookie 由 Chrome 隨已登入請求管理。擴充功能不會儲存 Cookie、存取權杖、帳戶識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。你不必提供 API 金鑰。</p>
+        <h2>本機儲存了什麼</h2>
+        <p>Chrome 的本機儲存空間只保留：設定（例如更新間隔、提醒門檻、要監控的來源、是否開啟桌面通知與背景同步）、用量數字、方案名稱、讀取狀態、更新與重置時間、避免重複通知所需的紀錄，以及上次成功的 Grok 用量（讀取失敗時可顯示「上次同步」）。若開啟診斷，只在本機保留最近的狀態與已遮蔽的預覽。擴充功能會在工作階段儲存空間暫存它自己開啟的背景分頁 ID，以便同步後關閉。</p>
+        <p>這些資料不會同步到你的其他裝置（除非你另行使用 Chrome 同步擴充功能設定），也不會販售、分享給廣告或分析服務，或傳送至開發者。</p>
+        <h2>開發者不會蒐集的資料</h2>
+        <p>開發者沒有營運用來接收用量或帳號資料的後端。擴充功能沒有分析、廣告識別碼或遠端程式碼。本頁僅公開說明隱私作法，不會記錄你的用量。</p>
+        <h2>你的控制方式</h2>
+        <p>你可以在設定中關閉個別監控來源、Grok 背景儀表板同步，或桌面通知。從 Chrome 移除擴充功能會清除其本機資料。</p>
+        <h2>聯絡</h2>
+        <p>如對本政策有疑問，請到 <a href="https://github.com/garrettwu2026/usage-glance-privacy/issues">GitHub Issues</a> 留言，或透過 Chrome 線上應用程式商店的支援管道聯絡開發者。</p>
+      </section>
+      <section class="lang lang-en" lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective 1 December 2026 (Taipei time) · Applies to version 1.0.3</p>
+        <h2>Summary</h2>
+        <p>Usage Glance (用量監控) is a Chrome extension that shows remaining ChatGPT Codex and Grok Bot usage and reset times on your device. It reads usage through the Chrome session you are already signed in with. Settings and the usage cache stay on your device. The extension does not send this data to the developer, and it has no analytics or remote code. This privacy policy site is a static page and does not receive data from the extension.</p>
+        <h2>What is read, and from where</h2>
+        <p>The extension reads the following information only to display remaining usage, reset countdowns, and optional low-usage alerts:</p>
+        <ul>
+          <li><strong>ChatGPT Codex:</strong> Using your existing chatgpt.com Chrome session, it reads five-hour and weekly usage and reset times. The request uses ChatGPT’s same-origin usage API (<code>wham/usage</code>). If a session access token is needed, it is held in memory for that request only and is not written to extension storage.</li>
+          <li><strong>Grok Bot:</strong> It reads weekly plan usage percent, plan name, reset time, and additional usage for the month. The primary method is your signed-in <code>https://grok.com/dashboard</code>. If a dashboard tab is already open, the extension reads from that tab. If not, and background sync is left on in settings, the extension briefly opens one inactive dashboard tab every 3 minutes by default (configurable from 3 to 30 minutes), then closes only the tab it opened. If a sign-in or verification page is detected, retries slow to at least 15 minutes and the UI shows that state.</li>
+          <li>If needed, a last-resort usage request may be made to cursor.com. Host access is limited to chatgpt.com, grok.com, and cursor.com, and is used only to read usage and reset information.</li>
+        </ul>
+        <p>Chrome manages cookies included with signed-in requests. The extension does not store cookies, access tokens, account identifiers, account hashes, names, email addresses, URL query parameters, or API keys. You do not enter an API key.</p>
+        <h2>What is stored locally</h2>
+        <p>Chrome local storage holds settings (such as refresh intervals, alert thresholds, enabled sources, notification and background-sync preferences), usage numbers, plan labels, fetch status, update and reset times, records used to avoid repeat notifications, and the last successful Grok reading so a failed refresh can still show a “last synced” value. If diagnostics are enabled, only the latest status and a redacted preview are kept on the device. The extension temporarily records its own background tab ID in session storage so that tab can be closed after sync.</p>
+        <p>This data is not sold or shared with advertisers or analytics services, and it is not sent to the developer. It is not synced by the extension itself (Chrome may sync extension settings only if you enable that separately).</p>
+        <h2>What the developer does not collect</h2>
+        <p>The developer does not operate a backend that receives usage or account data. The extension has no analytics, advertising identifiers, or remote code. This page only publishes the privacy policy and does not record your usage.</p>
+        <h2>Your controls</h2>
+        <p>In settings you can turn off individual sources, Grok background dashboard sync, or desktop notifications. Removing the extension from Chrome clears its locally stored data.</p>
+        <h2>Contact</h2>
+        <p>Questions about this policy can be opened as a <a href="https://github.com/garrettwu2026/usage-glance-privacy/issues">GitHub issue</a>, or sent through the support channel on the Chrome Web Store listing.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="inner">用量監控 / Usage Glance · Independent Chrome extension · This site collects no visitor analytics.</div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function setLang(lang) {
+        var useZh = lang !== 'en';
+        root.setAttribute('data-lang', useZh ? 'zh' : 'en');
+        root.setAttribute('lang', useZh ? 'zh-Hant-TW' : 'en');
+        document.getElementById('btn-zh').setAttribute('aria-pressed', useZh ? 'true' : 'false');
+        document.getElementById('btn-en').setAttribute('aria-pressed', useZh ? 'false' : 'true');
+        try { localStorage.setItem('ug-lang', useZh ? 'zh' : 'en'); } catch (e) {}
+        history.replaceState(null, '', useZh ? '#zh' : '#en');
+      }
+      document.getElementById('btn-zh').addEventListener('click', function () { setLang('zh'); });
+      document.getElementById('btn-en').addEventListener('click', function () { setLang('en'); });
+      var fromHash = location.hash === '#en' ? 'en' : location.hash === '#zh' ? 'zh' : '';
+      var saved = '';
+      try { saved = localStorage.getItem('ug-lang') || ''; } catch (e) {}
+      var preferEn = (navigator.language || '').toLowerCase().startsWith('en');
+      setLang(fromHash || saved || (preferEn ? 'en' : 'zh'));
+    })();
+  </script>
+</body>
+</html>
