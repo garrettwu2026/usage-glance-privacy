@@ -1,6 +1,6 @@
 # AI Usage Glance · 隱私權政策 / Privacy Policy
 
-適用版本 1.0.5 · 2026 年 12 月 2 日（台北時間）
+適用版本 1.0.5 與 1.0.6 · 2026 年 12 月 2 日（台北時間）
 
 ## 繁體中文（台灣）
 
@@ -8,7 +8,7 @@ AI Usage Glance 使用你在 Chrome 的既有登入工作階段讀取 ChatGPT Co
 
 - **ChatGPT Codex** 透過 chatgpt.com 的用量介面讀取五小時與每週用量及重置時間。工作階段存取權杖和帳戶識別碼只暫存在記憶體，用於送給 ChatGPT 的用量請求標頭。
 - **Grok Bot** 從已登入的儀表板讀取每週用量百分比、方案、重置時間及本月額外用量的美元金額。讀取器也可偵測儀表板成功載入的帳務端點，必要時在同一網站發出用量請求。
-- **Gemini** 讀取預設 Google 帳戶的五小時與每週用量百分比、重置時間及方案。只在 `/usage` 或 `/u/<數字>/usage` 的用量頁面讀取標示的用量欄位，並檢查大小受限的同源回應是否包含用量資料。同步只會採用無帳戶索引的既有用量分頁，或由擴充功能開啟並導向預設帳戶的分頁。
+- **Gemini** 讀取預設 Google 帳戶的五小時與每週用量百分比、重置時間及方案。只在預設帳戶的 `https://gemini.google.com/usage` 用量頁面讀取標示的用量欄位（1.0.6 起不再檢查 `/u/<數字>/usage` 或含 `authuser` 的次要帳戶頁面；先前版本檢查後會丟棄該讀數），並檢查大小受限的同源回應是否包含用量資料。同步只會採用無帳戶索引的既有用量分頁，或由擴充功能開啟並導向預設帳戶的分頁。
 - **Claude** 讀取已登入的 claude.ai 用量回應，取得五小時、每週及個別模型的百分比、重置時間和方案。組織識別碼只在查詢該組織用量期間存在記憶體。
 
 Chrome 管理已登入請求的 Cookie。擴充功能不會儲存 Cookie、存取權杖、帳戶或組織識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。
@@ -19,13 +19,15 @@ Chrome 本機儲存空間保留設定、語言和展開偏好、用量、方案�
 
 擴充功能只向各第一方服務發出用量所需的請求，不會將用量或帳號資料傳給開發者或隱私權政策網站，也不會販售這些資料。擴充功能沒有分析追蹤、自有資料接收後端或遠端程式碼。
 
+**Chrome 線上應用程式商店「有限使用」聲明：** AI Usage Glance 對所接收資訊的使用，遵守 [Chrome 線上應用程式商店使用者資料政策](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)，包含「有限使用」（Limited Use）要求。使用者資料僅用於提供擴充功能的單一用途（在本機顯示 AI 服務的用量），不會販售，不會用於廣告、信用評等或貸款判斷，除法律要求或為遵循適用法規外，也不會傳輸給第三方。
+
 ## English
 
 AI Usage Glance reads ChatGPT Codex, Grok Bot, Gemini, and Claude usage through your existing Chrome sessions. It shows remaining percentages and reset countdowns on your device. Desktop low-quota notifications are on by default and can be turned off in Settings. Host access is limited to chatgpt.com, grok.com, gemini.google.com, and claude.ai. You do not need to supply an API key.
 
 - **ChatGPT Codex** reads five-hour and weekly usage and reset times from ChatGPT’s usage API. The session token and ChatGPT account ID are held only in memory for the headers of the first-party usage request.
 - **Grok Bot** reads weekly usage, plan, reset time, and monthly additional usage in US dollars from the signed-in dashboard. It can recognize successful dashboard billing routes and make a same-origin usage request when necessary.
-- **Gemini** reads the default Google account’s five-hour and weekly usage, reset times, and plan. On exact Usage limits paths `/usage` and `/u/<digits>/usage`, it reads labeled quota fields and checks bounded same-origin responses for usage data. Sync uses an unindexed open usage page or a tab the extension opens and identifies as resolving to the default account.
+- **Gemini** reads the default Google account’s five-hour and weekly usage, reset times, and plan. On the default account’s exact Usage limits page `https://gemini.google.com/usage`, it reads labeled quota fields and checks bounded same-origin responses for usage data. Starting with 1.0.6 it no longer inspects secondary-account pages (`/u/<digits>/usage` or `authuser` URLs); earlier versions inspected them and discarded the reading. Sync uses an unindexed open usage page or a tab the extension opens and identifies as resolving to the default account.
 - **Claude** reads signed-in claude.ai usage responses for five-hour, weekly, and per-model percentages, reset times, and plan. The organization ID stays in memory for that organization’s usage request.
 
 Chrome manages cookies on authenticated requests. The extension does not store cookies, access tokens, account or organization IDs, account hashes, names, email addresses, URL queries, or API keys.
@@ -35,3 +37,5 @@ Chrome local storage holds settings, language and expansion preferences, quotas,
 Disabling a source stops the extension from reading that site, including in existing tabs. You can separately disable Grok and Gemini background tab sync. When background sync is enabled and there is no readable tab, the extension can briefly open an inactive tab and closes it only while it still owns it. Grok defaults to a 3-minute interval (configurable from 3 to 30 minutes) and Gemini to 15 minutes (5 to 60 minutes). Incognito is unsupported. Uninstalling the extension clears its local data.
 
 The extension sends usage requests only to the relevant first-party services. It does not send usage or account data to the developer or the privacy policy site, or sell that data. It has no analytics, developer backend that receives user data, or remote code.
+
+**Chrome Web Store User Data Policy: Limited Use.** The use of information received by AI Usage Glance adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. User data is used only to provide the extension’s single purpose of showing AI service usage on your device. It is not sold, not used or transferred for advertising, creditworthiness, or lending purposes, and not transferred to third parties except as necessary to comply with applicable law.
