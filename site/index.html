@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="用量監控（Usage Glance）隱私權政策。此擴充功能只在本機讀取與儲存用量資料，不會蒐集或傳送資料給開發者。Privacy policy for the Usage Glance Chrome extension. All usage data stays on your device.">
-  <title>隱私權政策 · Privacy Policy — 用量監控 / Usage Glance</title>
+  <meta name="description" content="AI Usage Glance 隱私權政策。Privacy policy for AI Usage Glance. Usage data stays on your device.">
+  <title>隱私權政策 · Privacy Policy — AI Usage Glance</title>
   <style>
     :root {
       --canvas: #F4F5F7;
@@ -104,8 +104,8 @@
   <header>
     <div class="bar">
       <div class="brand">
-        <strong>用量監控 / Usage Glance</strong>
-        <span>v1.0.4</span>
+        <strong>AI Usage Glance</strong>
+        <span>v1.0.5</span>
       </div>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" id="btn-zh" aria-pressed="true" lang="zh-Hant">繁體中文</button>
@@ -117,54 +117,52 @@
     <article>
       <section class="lang lang-zh" lang="zh-Hant-TW">
         <h1>隱私權政策</h1>
-        <p class="meta">生效日期：2026 年 12 月 1 日（台北時間） · 適用版本 1.0.4</p>
+        <p class="meta">生效日期：2026 年 12 月 2 日（台北時間） · 適用版本 1.0.5</p>
         <h2>摘要</h2>
-        <p>用量監控（Usage Glance）是一個 Chrome 擴充功能，用來在本機顯示 ChatGPT Codex 與 Grok Bot 的剩餘用量與重置時間。它只使用你已經在 Chrome 登入的工作階段讀取用量，設定與用量快取只存在你的裝置上。擴充功能不會把這些資料傳送到開發者的伺服器，也沒有分析追蹤或遠端程式碼。本隱私權政策網站是靜態頁面，不會從擴充功能接收任何資料。</p>
+        <p>AI Usage Glance 使用你在 Chrome 的既有登入工作階段讀取 ChatGPT Codex、Grok Bot、Gemini 與 Claude 的用量，在本機顯示剩餘百分比與重置倒數。桌面低用量通知預設開啟，可在設定關閉。網站權限限於 chatgpt.com、grok.com、gemini.google.com 和 claude.ai。你無需提供 API 金鑰。</p>
         <h2>讀取哪些資料、從哪裡讀</h2>
-        <p>擴充功能只為了顯示剩餘用量、重置倒數，以及（若你開啟）低用量提醒，而讀取下列資訊：</p>
         <ul>
-          <li><strong>ChatGPT Codex：</strong>透過你在 chatgpt.com 的現有登入工作階段，讀取五小時與每週用量及重置時間。實際請求會使用 ChatGPT 網站同源的用量介面（<code>wham/usage</code>）。若需要工作階段存取權杖，只會暫存在記憶體中發出該次請求，不會寫入擴充功能的儲存空間。</li>
-          <li><strong>Grok Bot：</strong>讀取每週方案用量百分比、方案名稱、重置時間，以及本月額外用量金額。主要方式是讀取你已登入的 <code>https://grok.com/dashboard</code>。若瀏覽器裡已有儀表板分頁，擴充功能會直接從該分頁讀取。若沒有，且你未在設定中關閉背景同步，擴充功能會每隔 3 分鐘（可在設定中改為 3 至 30 分鐘）在背景短暫開啟一個非前景的儀表板分頁，讀取後只關閉它自己開啟的分頁。若偵測到登入或驗證頁，會改為至少 15 分鐘後再試，並在畫面顯示該狀態。</li>
-          <li>網站權限僅限 chatgpt.com 與 grok.com，只用來讀取用量與重置資訊。</li>
+          <li><strong>ChatGPT Codex</strong> 透過 chatgpt.com 的用量介面讀取五小時與每週用量及重置時間。工作階段存取權杖和帳戶識別碼只暫存在記憶體，用於送給 ChatGPT 的用量請求標頭。</li>
+          <li><strong>Grok Bot</strong> 從已登入的儀表板讀取每週用量百分比、方案、重置時間及本月額外用量的美元金額。讀取器也可偵測儀表板成功載入的帳務端點，必要時在同一網站發出用量請求。</li>
+          <li><strong>Gemini</strong> 讀取預設 Google 帳戶的五小時與每週用量百分比、重置時間及方案。只在 <code>/usage</code> 或 <code>/u/&lt;數字&gt;/usage</code> 的用量頁面讀取標示的用量欄位，並檢查大小受限的同源回應是否包含用量資料。同步只會採用無帳戶索引的既有用量分頁，或由擴充功能開啟並導向預設帳戶的分頁。</li>
+          <li><strong>Claude</strong> 讀取已登入的 claude.ai 用量回應，取得五小時、每週及個別模型的百分比、重置時間和方案。組織識別碼只在查詢該組織用量期間存在記憶體。</li>
         </ul>
-        <p>Cookie 由 Chrome 隨已登入請求管理。擴充功能不會儲存 Cookie、存取權杖、帳戶識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。你不必提供 API 金鑰。</p>
+        <p>Chrome 管理已登入請求的 Cookie。擴充功能不會儲存 Cookie、存取權杖、帳戶或組織識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。</p>
         <h2>本機儲存了什麼</h2>
-        <p>Chrome 的本機儲存空間只保留：設定（例如更新間隔、提醒門檻、要監控的來源、是否開啟桌面通知與背景同步）、用量數字、方案名稱、讀取狀態、更新與重置時間、避免重複通知所需的紀錄，以及上次成功的 Grok 用量（讀取失敗時可顯示「上次同步」）。若開啟診斷，只在本機保留最近的狀態與已遮蔽的預覽。擴充功能會在工作階段儲存空間暫存它自己開啟的背景分頁 ID，以便同步後關閉。</p>
-        <p>這些資料不會同步到你的其他裝置（除非你另行使用 Chrome 同步擴充功能設定），也不會販售、分享給廣告或分析服務，或傳送至開發者。</p>
+        <p>Chrome 本機儲存空間保留設定、語言和展開偏好、用量、方案、讀取狀態、觀測與重置時間，以及避免重複通知的紀錄。暫時讀取失敗時可顯示上次成功的用量。Grok 的額外用量美元金額和最近驗證的無查詢參數帳務端點路徑會保留在本機。Grok 診斷預設關閉。開啟後會在本機保留最近的結果、回應類型與狀態、已遮蔽的預覽和標準化的儀表板或帳務路徑，包含的網址皆不含查詢參數。工作階段儲存空間暫存擴充功能開啟的分頁識別與清理標記。</p>
         <h2>開發者不會蒐集的資料</h2>
-        <p>開發者沒有營運用來接收用量或帳號資料的後端。擴充功能沒有分析、廣告識別碼或遠端程式碼。本頁僅公開說明隱私作法，不會記錄你的用量。</p>
+        <p>擴充功能只向各第一方服務發出用量所需的請求，不會將用量或帳號資料傳給開發者或隱私權政策網站，也不會販售這些資料。擴充功能沒有分析追蹤、自有資料接收後端或遠端程式碼。</p>
         <h2>你的控制方式</h2>
-        <p>你可以在設定中關閉個別監控來源、Grok 背景儀表板同步，或桌面通知。從 Chrome 移除擴充功能會清除其本機資料。</p>
+        <p>你可在設定停用個別來源。停用後，擴充功能停止從該網站讀取資料，包括已開啟的分頁。你也可以分別關閉 Grok 和 Gemini 的背景分頁同步。開啟背景同步時，擴充功能可在沒有可讀取分頁時短暫開啟非前景分頁，僅關閉仍由擴充功能管理的分頁。Grok 預設每 3 分鐘同步（可設為 3 至 30 分鐘），Gemini 預設每 15 分鐘（可設為 5 至 60 分鐘）。無痕模式不支援。移除擴充功能會清除該擴充功能的本機資料。</p>
         <h2>聯絡</h2>
         <p>如對本政策有疑問，請到 <a href="https://github.com/garrettwu2026/usage-glance-privacy/issues">GitHub Issues</a> 留言，或透過 Chrome 線上應用程式商店的支援管道聯絡開發者。</p>
       </section>
       <section class="lang lang-en" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective 1 December 2026 (Taipei time) · Applies to version 1.0.4</p>
+        <p class="meta">Effective 2 December 2026 (Taipei time) · Applies to version 1.0.5</p>
         <h2>Summary</h2>
-        <p>Usage Glance (用量監控) is a Chrome extension that shows remaining ChatGPT Codex and Grok Bot usage and reset times on your device. It reads usage through the Chrome session you are already signed in with. Settings and the usage cache stay on your device. The extension does not send this data to the developer, and it has no analytics or remote code. This privacy policy site is a static page and does not receive data from the extension.</p>
+        <p>AI Usage Glance reads ChatGPT Codex, Grok Bot, Gemini, and Claude usage through your existing Chrome sessions. It shows remaining percentages and reset countdowns on your device. Desktop low-quota notifications are on by default and can be turned off in Settings. Host access is limited to chatgpt.com, grok.com, gemini.google.com, and claude.ai. You do not need to supply an API key.</p>
         <h2>What is read, and from where</h2>
-        <p>The extension reads the following information only to display remaining usage, reset countdowns, and optional low-usage alerts:</p>
         <ul>
-          <li><strong>ChatGPT Codex:</strong> Using your existing chatgpt.com Chrome session, it reads five-hour and weekly usage and reset times. The request uses ChatGPT’s same-origin usage API (<code>wham/usage</code>). If a session access token is needed, it is held in memory for that request only and is not written to extension storage.</li>
-          <li><strong>Grok Bot:</strong> It reads weekly plan usage percent, plan name, reset time, and additional usage for the month. The primary method is your signed-in <code>https://grok.com/dashboard</code>. If a dashboard tab is already open, the extension reads from that tab. If not, and background sync is left on in settings, the extension briefly opens one inactive dashboard tab every 3 minutes by default (configurable from 3 to 30 minutes), then closes only the tab it opened. If a sign-in or verification page is detected, retries slow to at least 15 minutes and the UI shows that state.</li>
-          <li>Host access is limited to chatgpt.com and grok.com, and is used only to read usage and reset information.</li>
+          <li><strong>ChatGPT Codex</strong> reads five-hour and weekly usage and reset times from ChatGPT’s usage API. The session token and ChatGPT account ID are held only in memory for the headers of the first-party usage request.</li>
+          <li><strong>Grok Bot</strong> reads weekly usage, plan, reset time, and monthly additional usage in US dollars from the signed-in dashboard. It can recognize successful dashboard billing routes and make a same-origin usage request when necessary.</li>
+          <li><strong>Gemini</strong> reads the default Google account’s five-hour and weekly usage, reset times, and plan. On exact Usage limits paths <code>/usage</code> and <code>/u/&lt;digits&gt;/usage</code>, it reads labeled quota fields and checks bounded same-origin responses for usage data. Sync uses an unindexed open usage page or a tab the extension opens and identifies as resolving to the default account.</li>
+          <li><strong>Claude</strong> reads signed-in claude.ai usage responses for five-hour, weekly, and per-model percentages, reset times, and plan. The organization ID stays in memory for that organization’s usage request.</li>
         </ul>
-        <p>Chrome manages cookies included with signed-in requests. The extension does not store cookies, access tokens, account identifiers, account hashes, names, email addresses, URL query parameters, or API keys. You do not enter an API key.</p>
+        <p>Chrome manages cookies on authenticated requests. The extension does not store cookies, access tokens, account or organization IDs, account hashes, names, email addresses, URL queries, or API keys.</p>
         <h2>What is stored locally</h2>
-        <p>Chrome local storage holds settings (such as refresh intervals, alert thresholds, enabled sources, notification and background-sync preferences), usage numbers, plan labels, fetch status, update and reset times, records used to avoid repeat notifications, and the last successful Grok reading so a failed refresh can still show a “last synced” value. If diagnostics are enabled, only the latest status and a redacted preview are kept on the device. The extension temporarily records its own background tab ID in session storage so that tab can be closed after sync.</p>
-        <p>This data is not sold or shared with advertisers or analytics services, and it is not sent to the developer. It is not synced by the extension itself (Chrome may sync extension settings only if you enable that separately).</p>
+        <p>Chrome local storage holds settings, language and expansion preferences, quotas, plan labels, read statuses, observation and reset times, and notification history. A temporary read failure may leave the last successful quotas available on screen. Grok’s dollar-denominated additional usage and most recently verified query-free billing endpoint path stay on the device. Grok diagnostics are off by default. When enabled, they keep the latest result, response type and status, redacted preview, and canonical dashboard or billing paths locally. Those URLs have no queries. Session storage temporarily tracks extension-opened tabs and cleanup markers.</p>
         <h2>What the developer does not collect</h2>
-        <p>The developer does not operate a backend that receives usage or account data. The extension has no analytics, advertising identifiers, or remote code. This page only publishes the privacy policy and does not record your usage.</p>
+        <p>The extension sends usage requests only to the relevant first-party services. It does not send usage or account data to the developer or the privacy policy site, or sell that data. It has no analytics, developer backend that receives user data, or remote code.</p>
         <h2>Your controls</h2>
-        <p>In settings you can turn off individual sources, Grok background dashboard sync, or desktop notifications. Removing the extension from Chrome clears its locally stored data.</p>
+        <p>Disabling a source stops the extension from reading that site, including in existing tabs. You can separately disable Grok and Gemini background tab sync. When background sync is enabled and there is no readable tab, the extension can briefly open an inactive tab and closes it only while it still owns it. Grok defaults to a 3-minute interval (configurable from 3 to 30 minutes) and Gemini to 15 minutes (5 to 60 minutes). Incognito is unsupported. Uninstalling the extension clears its local data.</p>
         <h2>Contact</h2>
         <p>Questions about this policy can be opened as a <a href="https://github.com/garrettwu2026/usage-glance-privacy/issues">GitHub issue</a>, or sent through the support channel on the Chrome Web Store listing.</p>
       </section>
     </article>
   </main>
   <footer>
-    <div class="inner">用量監控 / Usage Glance · Independent Chrome extension · This site collects no visitor analytics.</div>
+    <div class="inner">AI Usage Glance · Independent Chrome extension · This site collects no visitor analytics.</div>
   </footer>
   <script>
     (function () {
