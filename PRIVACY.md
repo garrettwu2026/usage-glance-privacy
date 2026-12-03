@@ -1,6 +1,6 @@
 # AI Usage Glance · 隱私權政策 / Privacy Policy
 
-適用版本 1.0.5、1.0.6、1.0.7 與 1.0.8 / Applies to versions 1.0.5, 1.0.6, 1.0.7 and 1.0.8 · 2026 年 12 月 3 日（台北時間）
+適用版本 1.0.5、1.0.6、1.0.7、1.0.8 與 1.0.9 / Applies to versions 1.0.5, 1.0.6, 1.0.7, 1.0.8 and 1.0.9 · 2026 年 12 月 3 日（台北時間）
 
 ## 繁體中文（台灣）
 
@@ -8,7 +8,7 @@ AI Usage Glance 使用你在 Chrome 的既有登入工作階段讀取 ChatGPT Co
 
 - **ChatGPT Codex** 透過 chatgpt.com 的用量介面讀取五小時與每週用量及重置時間，以及目前剩餘的用量點數（credits）餘額與是否無限，並顯示在卡片上。工作階段存取權杖和帳戶識別碼只暫存在記憶體，用於送給 ChatGPT 的用量請求標頭。
 - **Grok Bot** 從已登入的儀表板讀取每週用量百分比、方案、重置時間、本月額外用量的美元金額，以及目前剩餘的儲值餘額（美元），並顯示在卡片上。讀取器也可偵測儀表板成功載入的帳務端點，必要時在同一網站發出用量請求。
-- **Gemini** 讀取預設 Google 帳戶的五小時與每週用量百分比、重置時間及方案。只在預設帳戶的 `https://gemini.google.com/usage` 用量頁面讀取標示的用量欄位（1.0.6 起不再檢查 `/u/<數字>/usage` 或含 `authuser` 的次要帳戶頁面；先前版本檢查後會丟棄該讀數），並檢查大小受限的同源回應是否包含用量資料。同步只會採用無帳戶索引的既有用量分頁，或由擴充功能開啟並導向預設帳戶的分頁。
+- **Gemini** 讀取預設 Google 帳戶的五小時與每週用量百分比、重置時間及方案。只在預設帳戶的 `https://gemini.google.com/usage` 用量頁面讀取標示的用量欄位（1.0.6 起不再檢查 `/u/<數字>/usage` 或含 `authuser` 的次要帳戶頁面；先前版本檢查後會丟棄該讀數），並檢查大小受限的同源回應是否包含用量資料。同步只會採用無帳戶索引的既有用量分頁，或由擴充功能開啟並導向預設帳戶的分頁。 從 1.0.9 起，擴充功能會優先使用你在 Chrome 的既有 Google 登入狀態，從 service worker 向 gemini.google.com 發出一次唯讀的背景請求（不含 authuser，不讀取 cookie 內容），只解析五小時與每週用量百分比及重置時間；失敗時才改用既有的用量分頁或（若你開啟背景同步）暫時的非前景分頁。遇到限流時會暫停並保留上次讀數，重試時間與失敗次數只存在本機。
 - **Claude** 讀取已登入的 claude.ai 用量回應，取得五小時、每週及個別模型的百分比、重置時間和方案。組織識別碼只在查詢該組織用量期間存在記憶體。
 
 Chrome 管理已登入請求的 Cookie。擴充功能不會儲存 Cookie、存取權杖、帳戶或組織識別碼、帳戶雜湊、姓名、電子郵件、網址查詢參數或 API 金鑰。
@@ -29,7 +29,7 @@ AI Usage Glance reads ChatGPT Codex, Grok Bot, Gemini, and Claude usage through 
 
 - **ChatGPT Codex** reads five-hour and weekly usage and reset times from ChatGPT’s usage API, as well as the current remaining usage-credit balance (and whether it is unlimited), and shows that balance on the card. The session token and ChatGPT account ID are held only in memory for the headers of the first-party usage request.
 - **Grok Bot** reads weekly usage, plan, reset time, monthly additional usage in US dollars, and the current remaining prepaid balance (US dollars) from the signed-in dashboard, and shows that balance on the card. It can recognize successful dashboard billing routes and make a same-origin usage request when necessary.
-- **Gemini** reads the default Google account’s five-hour and weekly usage, reset times, and plan. On the default account’s exact Usage limits page `https://gemini.google.com/usage`, it reads labeled quota fields and checks bounded same-origin responses for usage data. Starting with 1.0.6 it no longer inspects secondary-account pages (`/u/<digits>/usage` or `authuser` URLs); earlier versions inspected them and discarded the reading. Sync uses an unindexed open usage page or a tab the extension opens and identifies as resolving to the default account.
+- **Gemini** reads the default Google account’s five-hour and weekly usage, reset times, and plan. On the default account’s exact Usage limits page `https://gemini.google.com/usage`, it reads labeled quota fields and checks bounded same-origin responses for usage data. Starting with 1.0.6 it no longer inspects secondary-account pages (`/u/<digits>/usage` or `authuser` URLs); earlier versions inspected them and discarded the reading. Sync uses an unindexed open usage page or a tab the extension opens and identifies as resolving to the default account. From 1.0.9 the extension first makes one read-only background request from its service worker to gemini.google.com using your existing Google sign-in in Chrome (no authuser parameter; cookie contents are never read), and parses only the five-hour and weekly usage percentages and reset times. Only if that fails does it fall back to an already-open usage page or, if you enabled background sync, a briefly opened inactive tab. After rate limiting it pauses and keeps the last reading; retry times and failure counts stay on your device.
 - **Claude** reads signed-in claude.ai usage responses for five-hour, weekly, and per-model percentages, reset times, and plan. The organization ID stays in memory for that organization’s usage request.
 
 Chrome manages cookies on authenticated requests. The extension does not store cookies, access tokens, account or organization IDs, account hashes, names, email addresses, URL queries, or API keys.
